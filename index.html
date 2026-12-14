@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Faiz! </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .hidden { display: none !important; }
+    #bg-music {
+      display: none !important;
+    }
+    #welcome-overlay {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 99999 !important;
+      pointer-events: auto !important;
+    }
+    #welcome-overlay.hide {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    #open-card-btn {
+      position: relative !important;
+      z-index: 100000 !important;
+      pointer-events: auto !important;
+      cursor: pointer !important;
+    }
+    .mini-audio-bar {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 9990;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #93c5fd;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.18);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      color: #1d4ed8;
+    }
+    .mini-audio-btn {
+      border: none;
+      background: #2563eb;
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .mini-audio-btn:hover {
+      background: #1d4ed8;
+    }
+    .mini-audio-status {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      color: #475569;
+      padding-right: 2px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Lagu Latar -->
+  <audio id="bg-music" loop preload="auto" playsinline>
+    <source src="WhatsApp%20Video%202026-12-13%20at%2020.26.04%20(1).mp3" type="audio/mpeg" />
+    <source src="WhatsApp Video 2026-12-13 at 20.26.04 (1).mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Tombol Play / Pause Kecil -->
+  <div class="mini-audio-bar" id="mini-audio-bar">
+    <button type="button" class="mini-audio-btn" id="toggle-music-btn">▶️ Play Lagu</button>
+    <span class="mini-audio-status" id="music-status-text">Siap</span>
+  </div>
+
+  <!-- Canvas Konfeti -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Balon Melayang -->
+  <div class="balloons-container" id="balloons-container"></div>
+
+  <!-- Cover / Layar Pembuka -->
+  <div class="welcome-overlay" id="welcome-overlay">
+    <div class="welcome-card">
+      <div class="welcome-badge">💙 Ada Kejutan Spesial 💙</div>
+      <h1 class="welcome-title">Dear Faiz, Ada Ucapan Buat Kamu!</h1>
+      <p class="welcome-sub">jangan lupa  senyum terbaik kamu dan buka kartunya sekarang 🎂</p>
+      <button type="button" id="open-card-btn" class="btn-primary pulse-anim">
+        🎁 Buka Ucapan
+      </button>
+    </div>
+  </div>
+
+  <!-- Isi Setelah Cover Diklik: 4 Foto + Ucapan Lengkap di Bawahnya -->
+  <main class="main-container" id="main-content">
+    <div class="greeting-card">
+      <div class="card-header">
+        <span class="tag-pill">HAPPY BIRTHDAY</span>
+        <h1 class="recipient-name" id="recipient-name">Dear Faiz 🎉</h1>
+        <p class="age-subtitle" id="age-subtitle">Semoga hari ini penuh tawa & kebahagiaan</p>
+      </div>
+
+      <!-- 4 Foto -->
+      <div class="photo-gallery-4">
+        <div class="polaroid-frame tilt-a">
+          <img
+            src="foto-1.jpg.jpeg"
+            alt="Foto Faiz 1"
+            onerror="this.src='foto-1.jpg'"
+          />
+        </div>
+
+        <div class="polaroid-frame tilt-b">
+          <img
+            src="foto-2.jpg.jpeg"
+            alt="Foto Faiz 2"
+            onerror="this.src='foto-2.jpg'"
+          />
+        </div>
+
+        <div class="polaroid-frame tilt-b">
+          <img
+            src="foto-3.jpg.jpeg"
+            alt="Foto Faiz 3"
+            onerror="this.src='foto-3.jpg'"
+          />
+        </div>
+
+        <div class="polaroid-frame tilt-a">
+          <img
+            src="foto-4.jpg.jpeg"
+            alt="Foto Faiz 4"
+            onerror="this.src='foto-4.jpg'"
+          />
+        </div>
+      </div>
+
+      <!-- Ucapan Lengkap di Bawah 4 Foto -->
+      <div class="message-box">
+        <p class="sender-text" style="text-align: left; margin-bottom: 14px;">Dear Faiz,</p>
+        <p class="wish-text" id="wish-text">
+          Happy Birthday, Faiz! Semoga di umur yang baru ini, semakin banyak kebahagiaan dan hal-hal baik yang datang ke hidup kamu. Semoga semua harapan dan cita-cita yang sedang kamu usahakan bisa tercapai. kalo suatu saat kamu lagi punya banyak pikiran atau sedang menghadapi hari yang nggak mudah, jangan sungkan buat cerita. cici selalu ada kalo pais butuh teman untuk dengerin. Terima kasih sudah menjadi bagian dari cerita yang baik. Semoga hari-hari pais ke depan selalu menyenangkan dan penuh cerita indah. Apapun yang kamu capai nanti, sekecil apapun itu, aku akan menjadi orang yang paling bangga melihatmu berhasil. I'll always be proud of you.
+        </p>
+        <p class="wish-text" id="wish-text-2">
+          One more thing, Faiz. Jangan pernah merasa kalau usaha kecil yang kamu lakukan itu sia-sia. Mungkin nggak semua hal berjalan sesuai rencana, tapi semoga kamu selalu punya alasan untuk tetap semangat. Aku berharap kamu dikelilingi orang-orang baik yang selalu mendukungmu. Berjuanglah laki laki manis, sehingga kamu capai semuanya, aku janji akan selalu ada di setiap jatuh bangunmu. Take care of yourself and keep being you. You deserve all the good things coming your way. Once again, Happy Birthday, Faiz! Semangat terus untuk semua hal yang sedang kamu perjuangin, ya. jangan pernah menyerah sama diri sendiri dan tetap percaya kalo banyak hal baik sedang menunggu kamu di depan. Inget kalo cici selalu ada buat pais. Wishing you nothing but happiness and success. Keep shining, paiz! 🤍
+        </p>
+        <p class="wish-text" id="wish-text-3">
+          And one more thing, pais, cici sebenarnya punya hadiah kecil buat kamu. semoga pais suka, ya! It's just a little gift to make your special day even more memorable. I hope it brings a smile to your face. ♡
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
